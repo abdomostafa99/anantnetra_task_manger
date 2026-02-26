@@ -1,5 +1,6 @@
 import 'package:anantnetra_task/core/utils/widgets/custom_text_elevated_button.dart';
 import 'package:anantnetra_task/core/utils/widgets/custom_text_form_field.dart';
+import 'package:anantnetra_task/features/home/presentation/views/home.view.dart';
 import 'package:anantnetra_task/features/login/presentation/views/widgets/reset_password_view.dart';
 import 'package:flutter/material.dart';
 
@@ -35,9 +36,9 @@ class _EmailAndPassInputSectionState extends State<EmailAndPassInputSection> {
           CustomTextFormField(
             prifixIcon: const Icon(Icons.lock, size: 20),
             suffixIcon: const Icon(Icons.remove_red_eye),
-            textInputType: TextInputType.emailAddress,
+            textInputType: TextInputType.visiblePassword,
             hintText: "Password",
-            onSaved: (value) => email = value,
+            onSaved: (value) => password = value,
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
@@ -73,9 +74,7 @@ class _EmailAndPassInputSectionState extends State<EmailAndPassInputSection> {
                         fontWeight: FontWeight.bold),
                   ),
             ontap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text("Logged in")),
-              );
+              Navigator.pushNamed(context, HomeView.routeName);
             },
           ),
         ],

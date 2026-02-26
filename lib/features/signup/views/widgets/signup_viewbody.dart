@@ -92,8 +92,8 @@ class _SignUpViewBodyState extends State<SignUpViewBody> {
                   CustomTextFormField(
                     prifixIcon: const Icon(Icons.lock, size: 20),
                     suffixIcon: const Icon(Icons.remove_red_eye),
-                    onSaved: (value) => email = value!,
-                    textInputType: TextInputType.emailAddress,
+                    onSaved: (value) => password = value!,
+                    textInputType: TextInputType.visiblePassword,
                     hintText: "Password",
                   ),
                   const SizedBox(height: 30),

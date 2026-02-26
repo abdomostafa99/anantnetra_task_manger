@@ -1,4 +1,5 @@
 import 'package:anantnetra_task/core/utils/widgets/terms__and_privacy_view.dart';
+import 'package:anantnetra_task/features/home/presentation/views/home.view.dart';
 import 'package:anantnetra_task/features/login/presentation/views/signin_view.dart';
 import 'package:anantnetra_task/features/login/presentation/views/widgets/reset_password_view.dart';
 import 'package:anantnetra_task/features/signup/views/signup_view.dart';
@@ -17,6 +18,9 @@ Route<dynamic> onGenerateRoute(RouteSettings settings) {
 
     case TermsAndPrivacyView.routeName:
       return MaterialPageRoute(builder: (_) => const TermsAndPrivacyView());
+
+    case HomeView.routeName:
+      return MaterialPageRoute(builder: (_) => const HomeView());
 
     default:
       return MaterialPageRoute(builder: (context) => const Scaffold());

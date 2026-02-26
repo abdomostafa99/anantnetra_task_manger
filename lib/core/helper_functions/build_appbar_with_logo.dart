@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 AppBar buildAppbarWithLogo(BuildContext context) {
   return AppBar(
+    leading: const SizedBox(),
     backgroundColor: AppColors.primary,
     centerTitle: true,
     title: SizedBox(

@@ -6,7 +6,7 @@ class CustomTextElevatedButton extends StatelessWidget {
     super.key,
     this.ontap,
     required this.textOrWidget,
-    this.backgroundColor, // ضفت لك دي عشان تتحكم في اللون لو حبيت
+    this.backgroundColor,
   });
 
   final Widget textOrWidget;
@@ -16,13 +16,12 @@ class CustomTextElevatedButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 50, // زودت الطول شوية عشان يبقى مريح للضغط (UX أفضل)
+      height: 50,
       width: double.infinity,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          // لو ما بعتش لون، هياخد اللون الأساسي بتاع التطبيق (DeepPurple اللي في الـ main)
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white, // لون النص أو الـ Widget اللي جوه
+          backgroundColor: backgroundColor ?? AppColors.primary,
+          foregroundColor: Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),

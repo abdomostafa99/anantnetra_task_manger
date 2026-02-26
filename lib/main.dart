@@ -1,27 +1,41 @@
 import 'package:anantnetra_task/core/helper_functions/on_generate_routes.dart';
+import 'package:anantnetra_task/core/network/dio_client.dart';
+import 'package:anantnetra_task/core/service/task_service.dart';
+import 'package:anantnetra_task/features/home/data/repos/task_repository_impl.dart';
+import 'package:anantnetra_task/features/home/presentation/cubits/task_cubit/task_cubit.dart';
 import 'package:anantnetra_task/features/login/presentation/views/signin_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-void main() {
-  runApp(const MyApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  runApp(const AnantnetraTaskMangerApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class AnantnetraTaskMangerApp extends StatelessWidget {
+  const AnantnetraTaskMangerApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Anant Task Manager',
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+    return BlocProvider(
+      create: (context) => TaskCubit(
+        repository: TaskRepositoryImpl(
+          service: TaskService(
+            dio: DioClient().dio,
+          ),
+        ),
       ),
-
-      // 👇 مهم جداً
-      initialRoute: SignInView.routeName,
-      onGenerateRoute: onGenerateRoute,
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Anant Task Manager',
+        theme: ThemeData(
+          useMaterial3: true,
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        ),
+        initialRoute: SignInView.routeName,
+        onGenerateRoute: onGenerateRoute,
+      ),
     );
   }
 }
